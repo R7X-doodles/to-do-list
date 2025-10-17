@@ -95,23 +95,10 @@ function renderTodos() {
     li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
     
     li.innerHTML = `
-      <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
-      <span class="todo-text">${todo.title}</span>
-      <button class="delete-btn">Delete</button>
+      
+      ${todo.title}
+      Delete
     `;
-    
-    // Add event listeners to checkbox and delete button
-    const checkbox = li.querySelector('.todo-checkbox');
-    const deleteBtn = li.querySelector('.delete-btn');
-    
-    checkbox.addEventListener('change', () => {
-      toggleTodo(todo.id, checkbox.checked);
-    });
-    
-    deleteBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      deleteTodo(todo.id);
-    });
     
     todoList.appendChild(li);
   });
